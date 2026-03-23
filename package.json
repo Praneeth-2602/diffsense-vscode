@@ -1,0 +1,108 @@
+{
+  "name": "local-llm-reviewer",
+  "displayName": "Local LLM Code Reviewer",
+  "description": "Privacy-first GitHub PR & diff reviewer powered by local LLMs (Ollama/LM Studio)",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localReviewer.reviewDiff",
+        "title": "Review Local Diff",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "localReviewer.fetchPRs",
+        "title": "Fetch GitHub PRs",
+        "icon": "$(github)"
+      },
+      {
+        "command": "localReviewer.openPanel",
+        "title": "Open LLM Reviewer Panel",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "localReviewer.configure",
+        "title": "Configure LLM Reviewer"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "llm-reviewer",
+          "title": "LLM Reviewer",
+          "icon": "$(beaker)"
+        }
+      ]
+    },
+    "views": {
+      "llm-reviewer": [
+        {
+          "type": "webview",
+          "id": "llmReviewer.panel",
+          "name": "LLM Code Reviewer"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Local LLM Reviewer",
+      "properties": {
+        "localReviewer.backend": {
+          "type": "string",
+          "enum": ["ollama", "lmstudio", "openai-compatible"],
+          "default": "ollama",
+          "description": "LLM backend to use"
+        },
+        "localReviewer.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama server URL"
+        },
+        "localReviewer.lmStudioUrl": {
+          "type": "string",
+          "default": "http://localhost:1234",
+          "description": "LM Studio server URL"
+        },
+        "localReviewer.model": {
+          "type": "string",
+          "default": "mistral",
+          "description": "Model name (e.g. mistral, codellama, llama3)"
+        },
+        "localReviewer.githubToken": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub Personal Access Token (for fetching PRs)"
+        },
+        "localReviewer.githubRepo": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub repo in owner/repo format (leave blank to auto-detect)"
+        },
+        "localReviewer.reviewFocus": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["bugs", "security", "style", "performance"],
+          "description": "What to focus on during review"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "localReviewer.reviewDiff",
+          "group": "llmReviewer"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "package": "npx vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
